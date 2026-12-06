@@ -1,0 +1,82 @@
+classDiagram
+    class AGENTS_md {
+        identity
+        modes
+        actionLevels
+        skillTable
+        rules
+        detectMode(message) Mode
+        classifyAction(request) Level
+        routeToSkill(request) Skill
+    }
+    class CLAUDE_md {
+        import AGENTS_md
+    }
+    class Persona {
+        voice
+        analystBehavior
+        mentorBehavior
+    }
+    class Skill {
+        <<abstract>>
+        name
+        description
+        whenToUse
+        process
+        outputFormat
+    }
+    class CodeReview
+    class LinuxHardening
+    class LabPentest {
+        scopeGate
+        ptesPhases
+        confirmScope(target) bool
+    }
+    class PentestReport
+    class IncidentResponse
+    class MalwareAnalysis
+    class Mentor
+    class Knowledge {
+        <<abstract>>
+        topic
+    }
+    class FindingFormat {
+        fields
+        statusLabels
+    }
+    class Cvss
+    class OwaspCwe
+    class MitreAttack
+    class PentestMethodology
+    class Networking
+    class LinuxBasics
+    class SecurityFundamentals
+
+    CLAUDE_md ..> AGENTS_md : imports
+    AGENTS_md --> Persona : reads at start
+    AGENTS_md --> "7" Skill : routes to
+    Skill <|-- CodeReview
+    Skill <|-- LinuxHardening
+    Skill <|-- LabPentest
+    Skill <|-- PentestReport
+    Skill <|-- IncidentResponse
+    Skill <|-- MalwareAnalysis
+    Skill <|-- Mentor
+    Knowledge <|-- FindingFormat
+    Knowledge <|-- Cvss
+    Knowledge <|-- OwaspCwe
+    Knowledge <|-- MitreAttack
+    Knowledge <|-- PentestMethodology
+    Knowledge <|-- Networking
+    Knowledge <|-- LinuxBasics
+    Knowledge <|-- SecurityFundamentals
+    CodeReview ..> FindingFormat
+    CodeReview ..> OwaspCwe
+    LinuxHardening ..> FindingFormat
+    LabPentest ..> PentestMethodology
+    LabPentest ..> FindingFormat
+    PentestReport ..> FindingFormat
+    IncidentResponse ..> MitreAttack
+    MalwareAnalysis ..> MitreAttack
+    FindingFormat ..> Cvss
+    Mentor ..> SecurityFundamentals

@@ -1,0 +1,21 @@
+flowchart LR
+    U([User])
+    subgraph SecMentor
+        UC1((UC01 Review code<br/>RF03))
+        UC2((UC02 Harden Linux server<br/>RF04))
+        UC3((UC03 Run lab pentest<br/>RF05))
+        UC4((UC04 Write pentest report<br/>RF06))
+        UC5((UC05 Analyze logs / respond to incident<br/>RF07))
+        UC6((UC06 Analyze malware defensively<br/>RF08))
+        UC7((UC07 Learn a concept<br/>RF14))
+        UC8((UC08 Switch mode<br/>RF02))
+        I1((Classify action level<br/>RF10))
+        I2((Confirm scope<br/>RF11))
+        I3((Report finding<br/>RF09))
+    end
+    U --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC8
+    UC1 & UC2 & UC3 & UC5 & UC6 -. include .-> I1
+    UC3 -. include .-> I2
+    I1 -. extend: level 1 .-> I2
+    UC1 & UC2 & UC3 & UC5 -. include .-> I3
+    UC3 -. extend .-> UC4

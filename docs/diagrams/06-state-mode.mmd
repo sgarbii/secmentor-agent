@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> Auto
+    state Auto {
+        [*] --> Analyst
+        Analyst --> Mentor : concept question
+        Mentor --> Analyst : task request
+    }
+    Auto --> ForcedAnalyst : /analyst
+    Auto --> ForcedMentor : /mentor
+    ForcedAnalyst --> ForcedMentor : /mentor
+    ForcedMentor --> ForcedAnalyst : /analyst
+    ForcedAnalyst --> Auto : /auto
+    ForcedMentor --> Auto : /auto

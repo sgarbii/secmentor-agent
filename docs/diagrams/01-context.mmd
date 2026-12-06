@@ -1,0 +1,16 @@
+flowchart LR
+    U([User])
+    subgraph H[Harness: Claude Code / Codex / Hermes]
+        M[LLM]
+        S[(SecMentor files<br/>AGENTS.md, skills, knowledge)]
+    end
+    A[(User's assets<br/>code, servers, logs, samples)]
+    L[(Lab<br/>VMs, Metasploitable, CTF)]
+    W[(Public references<br/>NVD/CVE, MITRE ATT&CK, OWASP)]
+
+    U -- request / scope answer --> M
+    M -- analysis, fixes, reports --> U
+    M -- reads --> S
+    M -- reads with harness tools --> A
+    M -. level-1 commands, run by the user .-> L
+    M -- web search of the harness --> W

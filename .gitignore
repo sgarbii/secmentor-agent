@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+*.local
+*.log
+.tmp/
+__pycache__/
+*.pyc
+
+# Test fixture logs are part of the repository
+!tests/fixtures/*.log
